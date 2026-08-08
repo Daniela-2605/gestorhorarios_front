@@ -1,0 +1,78 @@
+<div class="login-page">
+
+    <div class="login-card shadow">
+
+        <div class="login-header">
+
+            <img
+                src="/assets/unicatolica.png"
+                alt="Unicatólica"
+                class="login-logo">
+
+            <h2>
+                Horarios Unicatólica
+            </h2>
+
+            <div class="accent-line"></div>
+
+            <p>
+                Sistema Gestor de Horarios Académicos
+            </p>
+
+        </div>
+
+
+        <div class="login-body">
+
+            <h4>
+                Iniciar sesión
+            </h4>
+
+            <p class="login-help">
+                Accede con tu usuario institucional
+            </p>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Ingrese su usuario"
+                    [(ngModel)]="username">
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    class="form-control"
+                    placeholder="Ingrese su contraseña"
+                    [(ngModel)]="password">
+
+            </div>
+
+
+            <button
+                class="btn btn-login w-100"
+                (click)="iniciarSesion()">
+
+                Ingresar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,135 @@
+.profesor-page{
+    min-height:100vh;
+    background:var(--color-bg);
+}
+
+.profesor-navbar{
+    min-height:72px;
+    background:#ffffff;
+    border-bottom:1px solid var(--color-border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:14px 36px;
+}
+
+.profesor-navbar h2{
+    color:var(--color-primary);
+    font-size:1.25rem;
+    font-weight:800;
+    margin:0;
+}
+
+.profesor-navbar p{
+    color:var(--color-muted);
+    font-size:0.85rem;
+    margin:0;
+}
+
+.navbar-actions{
+    display:flex;
+    gap:10px;
+}
+
+.btn-back{
+    text-decoration:none;
+    border:1px solid #f5d18a;
+    background:#fff8ec;
+    color:#b36b00;
+    font-weight:800;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.btn-back:hover{
+    background:var(--color-accent);
+    color:white;
+}
+
+.profesor-content{
+    max-width:1100px;
+    margin:0 auto;
+    padding:42px 24px;
+}
+
+.page-header-card{
+    background:#ffffff;
+    border:1px solid var(--color-border);
+    border-radius:18px;
+    padding:32px 36px;
+    box-shadow:0 4px 14px rgba(15, 23, 42, 0.06);
+    margin-bottom:28px;
+}
+
+.panel-label{
+    display:inline-block;
+    background:#fff8ec;
+    color:#b36b00;
+    border:1px solid #f5d18a;
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:0.84rem;
+    font-weight:800;
+    margin-bottom:14px;
+}
+
+.page-header-card h1{
+    color:#1f2d3d;
+    font-size:2.2rem;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.page-header-card p{
+    color:#5f6b7a;
+    margin:0;
+}
+
+.status-badge{
+    display:inline-block;
+    background:#eaf7ef;
+    color:#146c43;
+    border:1px solid #badbcc;
+    border-radius:999px;
+    padding:5px 12px;
+    font-size:0.82rem;
+    font-weight:800;
+}
+
+.status-badge.inactive{
+    background:#f8d7da;
+    color:#842029;
+    border-color:#f5c2c7;
+}
+
+@media (max-width: 768px){
+
+    .profesor-navbar{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:18px 24px;
+    }
+
+    .profesor-content{
+        padding:24px 16px;
+    }
+
+    .page-header-card{
+        padding:26px 22px;
+    }
+
+    .page-header-card h1{
+        font-size:1.8rem;
+    }
+
+    .btn-back{
+        padding:9px 15px;
+        font-size:0.9rem;
+    }
+
+    .table{
+        font-size:0.88rem;
+    }
+
+}

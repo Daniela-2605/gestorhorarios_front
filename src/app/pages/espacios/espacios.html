@@ -1,0 +1,151 @@
+<h2 class="mb-4">
+    Gestión de Espacios
+</h2>
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header">
+        {{ editando ? 'Editar espacio' : 'Crear espacio' }}
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Nombre</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="espacio.nombre">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Tipo</label>
+
+                <select
+                    class="form-select"
+                    [(ngModel)]="espacio.tipo">
+
+                    <option value="">Seleccione un tipo</option>
+
+                    <option
+                        *ngFor="let tipoItem of tipos"
+                        [value]="tipoItem.valor">
+
+                        {{ tipoItem.texto }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Bloque</label>
+
+                <select
+                    class="form-select"
+                    [(ngModel)]="espacio.bloque">
+
+                    <option [ngValue]="0">Seleccione un bloque</option>
+
+                    <option
+                        *ngFor="let bloqueItem of bloques"
+                        [ngValue]="bloqueItem.id">
+
+                        {{ bloqueItem.nombre }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button
+            class="btn btn-primary me-2"
+            (click)="guardarEspacio()">
+
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+        <button
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+            *ngIf="editando">
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+</div>
+
+<p>
+    Total espacios cargados: {{ espacios.length }}
+</p>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        Lista de espacios
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Bloque</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let espacioItem of espacios">
+                    <td>{{ espacioItem.id }}</td>
+                    <td>{{ espacioItem.nombre }}</td>
+                    <td>{{ obtenerTextoTipo(espacioItem.tipo) }}</td>
+                    <td>{{ obtenerNombreBloque(espacioItem.bloque) }}</td>
+                    <td>
+                        <button
+                            class="btn btn-warning btn-sm me-2"
+                            (click)="cargarEspacio(espacioItem)">
+                            Editar
+                        </button>
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="eliminarEspacio(espacioItem.id)">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="espacios.length === 0">
+                    <td colspan="5" class="text-center">
+                        No hay espacios registrados
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

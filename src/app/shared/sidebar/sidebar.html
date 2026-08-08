@@ -1,0 +1,69 @@
+<div class="sidebar-wrapper">
+
+    <div class="sidebar-logo">
+
+        <img
+            src="/assets/unicatolica.png"
+            alt="Unicatólica">
+
+    </div>
+
+    <div class="sidebar-title">
+        Menú principal
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a
+            routerLink="/admin"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Dashboard
+        </a>
+
+        <a routerLink="/admin/programas" routerLinkActive="active">
+            Programas
+        </a>
+
+        <a routerLink="/admin/sedes" routerLinkActive="active">
+            Sedes
+        </a>
+
+        <a routerLink="/admin/bloques" routerLinkActive="active">
+            Bloques
+        </a>
+
+        <a routerLink="/admin/espacios" routerLinkActive="active">
+            Espacios
+        </a>
+
+        <a routerLink="/admin/materias" routerLinkActive="active">
+            Materias
+        </a>
+
+        <a routerLink="/admin/profesores" routerLinkActive="active">
+            Profesores
+        </a>
+
+        <a routerLink="/admin/horarios" routerLinkActive="active">
+            Horarios
+        </a>
+
+        <a routerLink="/admin/buscar-salon" routerLinkActive="active">
+            Salones disponibles
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <button
+            type="button"
+            class="logout-btn"
+            (click)="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</div>

@@ -1,0 +1,264 @@
+<div class="buscar-salon-page">
+
+    <div class="buscar-salon-container">
+
+        <div class="buscar-header">
+
+            <div>
+
+                <span class="panel-label">
+                    {{esVistaAdmin()? 'Administrador':'Profesor'}}
+                </span>
+
+                <h2>
+                    Buscar salón disponible
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-volver"
+                (click)="volver()">
+                Volver al panel
+            </button>
+
+        </div>
+
+
+        <div class="alert alert-info" *ngIf="cargando">
+            Cargando datos, por favor espera...
+        </div>
+
+
+        <div class="card mb-4 shadow-sm">
+
+            <div class="card-header">
+                Filtros de búsqueda
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Sede
+                        </label>
+
+                        <select class="form-select" [(ngModel)]="sedeSeleccionada">
+
+                            <option [ngValue]="0">
+                                Todas las sedes
+                            </option>
+
+                            <option *ngFor="let sedeItem of sedes" [ngValue]="sedeItem.id">
+
+                                {{ sedeItem.nombre }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Bloque
+                        </label>
+
+                        <select class="form-select" [(ngModel)]="bloqueSeleccionado">
+
+                            <option [ngValue]="0">
+                                Todos los bloques
+                            </option>
+
+                            <option *ngFor="let bloqueItem of bloques" [ngValue]="bloqueItem.id">
+
+                                {{ bloqueItem.nombre }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Tipo de espacio
+                        </label>
+
+                        <select class="form-select" [(ngModel)]="tipoSeleccionado">
+
+                            <option *ngFor="let tipoItem of tipos" [value]="tipoItem.valor">
+
+                                {{ tipoItem.texto }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Día
+                        </label>
+
+                        <select class="form-select" [(ngModel)]="diaSeleccionado">
+
+                            <option value="">
+                                Seleccione un día
+                            </option>
+
+                            <option *ngFor="let diaItem of dias" [value]="diaItem">
+
+                                {{ diaItem }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Hora inicio
+                        </label>
+
+                        <input
+                            type="time"
+                            class="form-control"
+                            [(ngModel)]="horaInicio">
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Hora fin
+                        </label>
+
+                        <input
+                            type="time"
+                            class="form-control"
+                            [(ngModel)]="horaFin">
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary me-2"
+                    (click)="buscar()"
+                    [disabled]="cargando">
+
+                    Buscar disponibles
+
+                </button>
+
+
+                <button
+                    class="btn btn-secondary"
+                    (click)="limpiar()">
+
+                    Limpiar
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card shadow-sm" *ngIf="busquedaRealizada">
+
+            <div class="card-header">
+                Resultados
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-success" *ngIf="resultados.length > 0">
+
+                    Se encontraron {{ resultados.length }} espacios disponibles.
+
+                </div>
+
+
+                <div class="alert alert-warning" *ngIf="resultados.length === 0">
+
+                    No hay espacios disponibles para los filtros seleccionados.
+
+                </div>
+
+
+                <div class="table-responsive" *ngIf="resultados.length > 0">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Espacio</th>
+                                <th>Tipo</th>
+                                <th>Bloque</th>
+                                <th>Sede</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr *ngFor="let espacioItem of resultados">
+
+                                <td>
+                                    {{ espacioItem.id }}
+                                </td>
+
+                                <td>
+                                    {{ espacioItem.nombre }}
+                                </td>
+
+                                <td>
+                                    {{ obtenerTextoTipo(espacioItem.tipo) }}
+                                </td>
+
+                                <td>
+                                    {{ obtenerNombreBloque(espacioItem.bloque) }}
+                                </td>
+
+                                <td>
+                                    {{ obtenerNombreSede(espacioItem.bloque) }}
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

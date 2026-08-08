@@ -1,0 +1,236 @@
+<h2 class="mb-4">
+    Gestión de Profesores
+</h2>
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header">
+        {{ editando ? 'Editar profesor' : 'Crear profesor' }}
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3" *ngIf="!editando">
+
+                <label class="form-label">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="profesor.username">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3" *ngIf="!editando">
+
+                <label class="form-label">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    class="form-control"
+                    [(ngModel)]="profesor.password">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label">
+                    Código
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="profesor.codigo">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="profesor.nombre">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label">
+                    Apellido
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="profesor.apellido">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label">
+                    Correo
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    [(ngModel)]="profesor.correo">
+
+            </div>
+
+
+            <div class="col-md-3 mb-3 d-flex align-items-end">
+
+                <div class="form-check">
+
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        [(ngModel)]="profesor.activo"
+                        id="activoProfesor">
+
+                    <label class="form-check-label" for="activoProfesor">
+                        Activo
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn btn-primary me-2"
+            (click)="guardarProfesor()">
+
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+
+        <button
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+            *ngIf="editando">
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        Lista de profesores
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Correo</th>
+                    <th>Activo</th>
+                    <th style="width: 180px;">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr *ngFor="let profesorItem of profesores">
+
+                    <td>
+                        {{ profesorItem.id }}
+                    </td>
+
+                    <td>
+                        {{ profesorItem.codigo }}
+                    </td>
+
+                    <td>
+                        {{ profesorItem.nombre }}
+                    </td>
+
+                    <td>
+                        {{ profesorItem.apellido }}
+                    </td>
+
+                    <td>
+                        {{ profesorItem.correo }}
+                    </td>
+
+                    <td>
+                        {{ profesorItem.activo ? 'Sí' : 'No' }}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-warning btn-sm me-2"
+                            (click)="cargarProfesor(profesorItem)">
+
+                            Editar
+
+                        </button>
+
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="eliminarProfesor(profesorItem.id)">
+
+                            Eliminar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                <tr *ngIf="profesores.length === 0">
+
+                    <td colspan="7" class="text-center">
+                        No hay profesores registrados
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

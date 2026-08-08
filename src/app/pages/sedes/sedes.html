@@ -1,0 +1,123 @@
+<h2 class="mb-4">
+    Gestión de Sedes
+</h2>
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header">
+        {{ editando ? 'Editar sede' : 'Crear sede' }}
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nombre
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="sede.nombre">
+
+        </div>
+
+
+        <button
+            class="btn btn-primary me-2"
+            (click)="guardarSede()">
+
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+
+        <button
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+            *ngIf="editando">
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        Lista de sedes
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th style="width: 180px;">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr *ngFor="let sedeItem of sedes">
+
+                    <td>
+                        {{ sedeItem.id }}
+                    </td>
+
+                    <td>
+                        {{ sedeItem.nombre }}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-warning btn-sm me-2"
+                            (click)="cargarSede(sedeItem)">
+
+                            Editar
+
+                        </button>
+
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="eliminarSede(sedeItem.id)">
+
+                            Eliminar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                <tr *ngIf="sedes.length === 0">
+
+                    <td colspan="3" class="text-center">
+                        No hay sedes registradas
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

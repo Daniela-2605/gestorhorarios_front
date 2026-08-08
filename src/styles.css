@@ -1,0 +1,193 @@
+@import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+
+:root{
+    --color-primary:#0b3d91;
+    --color-primary-dark:#082f72;
+    --color-accent:#f5a623;
+    --color-accent-dark:#e39212;
+    --color-bg:#eef2f7;
+    --color-border:#d9e1ec;
+    --color-text:#1f2d3d;
+    --color-muted:#6c757d;
+    --color-white:#ffffff;
+
+    --radius-lg:14px;
+    --radius-md:10px;
+}
+
+body{
+    background:var(--color-bg);
+    color:var(--color-text);
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Títulos */
+h2{
+    color:var(--color-text);
+    font-weight:800;
+    margin-bottom:24px;
+}
+
+/* Tarjetas */
+.card{
+    border:1px solid var(--color-border);
+    border-radius:var(--radius-lg);
+    box-shadow:0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.card-header{
+    background:var(--color-white);
+    color:var(--color-primary);
+    font-weight:800;
+    border-bottom:1px solid #edf0f4;
+}
+
+/* Formularios */
+.form-label{
+    font-weight:600;
+    color:#26384d;
+}
+
+.form-control,
+.form-select{
+    border-radius:var(--radius-md);
+    border:1px solid #cfd8e3;
+    min-height:42px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:var(--color-primary);
+    box-shadow:0 0 0 0.2rem rgba(11, 61, 145, 0.15);
+}
+
+/* Tablas */
+.table{
+    background:var(--color-white);
+    vertical-align:middle;
+}
+
+.table-dark{
+    --bs-table-bg:var(--color-primary);
+    --bs-table-border-color:var(--color-primary);
+}
+
+.table-hover tbody tr:hover{
+    background:#f5f8fc;
+}
+
+/* Botones */
+.btn-primary{
+    background:var(--color-primary);
+    border-color:var(--color-primary);
+}
+
+.btn-primary:hover{
+    background:var(--color-primary-dark);
+    border-color:var(--color-primary-dark);
+}
+
+.btn-success,
+.btn-accent{
+    background:var(--color-accent);
+    border-color:var(--color-accent);
+    color:white;
+}
+
+.btn-success:hover,
+.btn-accent:hover{
+    background:var(--color-accent-dark);
+    border-color:var(--color-accent-dark);
+    color:white;
+}
+
+.btn-warning{
+    background:#ffc857;
+    border-color:#ffc857;
+    color:#1f2d3d;
+}
+
+.btn-danger{
+    border-radius:8px;
+}
+
+/* Alertas */
+.alert{
+    border-radius:var(--radius-md);
+}
+
+/* Utilidades */
+.accent-line{
+    width:70px;
+    height:4px;
+    background:var(--color-accent);
+    border-radius:20px;
+    margin:0 auto 12px;
+}
+
+/* Botones pequeños en tablas */
+.table .btn{
+    padding:6px 12px;
+    font-size:0.88rem;
+    font-weight:700;
+    border-radius:9px;
+}
+
+.table .btn-warning{
+    background:#fff3cd;
+    border-color:#ffe08a;
+    color:#8a5a00;
+}
+
+.table .btn-warning:hover{
+    background:#ffc857;
+    border-color:#ffc857;
+    color:#1f2d3d;
+}
+
+.table .btn-danger{
+    background:#ffe4e8;
+    border-color:#ffc2cc;
+    color:#b42335;
+}
+
+.table .btn-danger:hover{
+    background:#dc3545;
+    border-color:#dc3545;
+    color:white;
+}
+
+.table td:last-child{
+    white-space:nowrap;
+}
+
+/* Tablas responsive */
+.table-responsive{
+    border-radius:var(--radius-lg);
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px){
+
+    h2{
+        font-size:1.7rem;
+    }
+
+    .card{
+        border-radius:12px;
+    }
+
+    .card-body{
+        padding:18px;
+    }
+
+    .table{
+        font-size:0.9rem;
+    }
+
+    .table .btn{
+        padding:5px 10px;
+        font-size:0.82rem;
+    }
+
+}

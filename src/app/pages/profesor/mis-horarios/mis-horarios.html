@@ -1,0 +1,114 @@
+<div class="profesor-page">
+
+    <nav class="profesor-navbar">
+
+        <div>
+            <h2>Horarios Unicatólica</h2>
+            <p>Sistema Gestor de Horarios Académicos</p>
+        </div>
+
+        <div class="navbar-actions">
+
+            <a
+                routerLink="/profesor"
+                class="btn-back">
+                Volver
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="profesor-content">
+
+        <section class="page-header-card">
+
+            <span class="panel-label">
+                Profesor
+            </span>
+
+            <h1>
+                Mis horarios
+            </h1>
+
+            <p>
+                Consulta tus clases asignadas con materia, salón, día y hora.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="card-header">
+                Horarios asignados
+            </div>
+
+            <div class="card-body">
+
+                <div
+                    class="alert alert-info"
+                    *ngIf="cargando">
+                    Cargando horarios...
+                </div>
+
+                <div
+                    class="alert alert-warning"
+                    *ngIf="!cargando && horarios.length === 0">
+                    No tienes horarios asignados por el momento.
+                </div>
+
+
+                <div
+                    class="table-responsive"
+                    *ngIf="!cargando && horarios.length > 0">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>Día</th>
+                                <th>Hora inicio</th>
+                                <th>Hora fin</th>
+                                <th>Materia</th>
+                                <th>Espacio</th>
+                                <th>Estado</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr *ngFor="let horario of horarios">
+
+                                <td>{{ horario.dia }}</td>
+                                <td>{{ horario.hora_inicio }}</td>
+                                <td>{{ horario.hora_fin }}</td>
+                                <td>{{ obtenerNombreMateria(horario.materia) }}</td>
+                                <td>{{ obtenerNombreEspacio(horario.espacio) }}</td>
+
+                                <td>
+                                    <span
+                                        class="status-badge"
+                                        [class.inactive]="!horario.activo">
+                                        {{ horario.activo ? 'Activo' : 'Inactivo' }}
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>

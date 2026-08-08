@@ -1,0 +1,94 @@
+<div class="profesor-page">
+
+    <nav class="profesor-navbar">
+
+        <div>
+            <h2>Horarios Unicatólica</h2>
+            <p>Sistema Gestor de Horarios Académicos</p>
+        </div>
+
+        <button
+            type="button"
+            class="btn-logout"
+            (click)="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+    </nav>
+
+
+    <main class="profesor-content">
+
+        <section class="welcome-card">
+
+            <div>
+
+                <span class="panel-label">
+                    Panel del profesor
+                </span>
+
+                <h1>
+                    Bienvenido
+                </h1>
+
+                <p>
+                    Desde este espacio puedes consultar tus horarios asignados y buscar salones disponibles.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="profesor-options">
+
+            <div class="option-card">
+
+                <div class="option-icon">
+                    H
+                </div>
+
+                <h3>
+                    Mis horarios
+                </h3>
+
+                <p>
+                    Consulta las clases que tienes asignadas por día, hora, materia y espacio.
+                </p>
+
+                <a
+                    routerLink="/profesor/mis-horarios"
+                    class="btn btn-primary">
+                    Ver mis horarios
+                </a>
+
+            </div>
+
+
+            <div class="option-card">
+
+                <div class="option-icon accent">
+                    S
+                </div>
+
+                <h3>
+                    Salones disponibles
+                </h3>
+
+                <p>
+                    Busca espacios libres según sede, bloque, tipo de salón, día y hora.
+                </p>
+
+                <a
+                    routerLink="/buscar-salon"
+                    class="btn btn-accent">
+                    Buscar salón
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>

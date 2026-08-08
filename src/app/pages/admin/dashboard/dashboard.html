@@ -1,0 +1,103 @@
+<h2 class="mb-4">
+    Panel de Administrador
+</h2>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Programas</h6>
+                <h2>{{ totalProgramas }}</h2>
+                <a routerLink="/admin/programas" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Sedes</h6>
+                <h2>{{ totalSedes }}</h2>
+                <a routerLink="/admin/sedes" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Bloques</h6>
+                <h2>{{ totalBloques }}</h2>
+                <a routerLink="/admin/bloques" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Espacios</h6>
+                <h2>{{ totalEspacios }}</h2>
+                <a routerLink="/admin/espacios" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Materias</h6>
+                <h2>{{ totalMaterias }}</h2>
+                <a routerLink="/admin/materias" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Profesores</h6>
+                <h2>{{ totalProfesores }}</h2>
+                <a routerLink="/admin/profesores" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Horarios</h6>
+                <h2>{{ totalHorarios }}</h2>
+                <a routerLink="/admin/horarios" class="btn btn-sm btn-primary">Ver</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="card mt-4 shadow-sm">
+
+    <div class="card-body">
+
+        <h5 class="card-title">
+            Buscar salón disponible
+        </h5>
+
+        <p class="card-text">
+            Consulta espacios disponibles según sede, bloque, tipo, día y hora.
+        </p>
+
+        <a routerLink="/admin/buscar-salon" class="btn btn-success">
+            Buscar salón
+        </a>
+
+    </div>
+
+</div>

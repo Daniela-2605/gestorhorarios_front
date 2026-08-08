@@ -1,0 +1,125 @@
+<h2 class="mb-4">
+    Gestión de Programas
+</h2>
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header">
+        {{ editando ? 'Editar programa' : 'Crear programa' }}
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Código</label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="programa.codigo">
+
+            </div>
+
+            <div class="col-md-8 mb-3">
+
+                <label class="form-label">Nombre</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="programa.nombre">
+
+            </div>
+
+        </div>
+
+        <button
+            class="btn btn-primary me-2"
+            (click)="guardarPrograma()">
+
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+        <button
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+            *ngIf="editando">
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+</div>
+
+<p>
+    Total programas cargados: {{ programas.length }}
+</p>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        Lista de programas
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let programaItem of programas">
+
+                    <td>{{ programaItem.id }}</td>
+                    <td>{{ programaItem.codigo }}</td>
+                    <td>{{ programaItem.nombre }}</td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-warning btn-sm me-2"
+                            (click)="cargarPrograma(programaItem)">
+                            Editar
+                        </button>
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="eliminarPrograma(programaItem.id)">
+                            Eliminar
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr *ngIf="programas.length === 0">
+
+                    <td colspan="4" class="text-center">
+                        No hay programas registrados
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

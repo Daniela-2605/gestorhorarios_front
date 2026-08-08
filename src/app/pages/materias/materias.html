@@ -1,0 +1,178 @@
+<h2 class="mb-4">
+    Gestión de Materias
+</h2>
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header">
+        {{ editando ? 'Editar materia' : 'Crear materia' }}
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    NRC
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="materia.nrc">
+
+            </div>
+
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="materia.nombre">
+
+            </div>
+
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Programa
+                </label>
+
+                <select
+                    class="form-select"
+                    [(ngModel)]="materia.programa">
+
+                    <option [ngValue]="0">
+                        Seleccione un programa
+                    </option>
+
+                    <option
+                        *ngFor="let programaItem of programas"
+                        [ngValue]="programaItem.id">
+
+                        {{ programaItem.nombre }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn btn-primary me-2"
+            (click)="guardarMateria()">
+
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+
+        <button
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+            *ngIf="editando">
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        Lista de materias
+    </div>
+
+    <div class="card-body table-responsive ">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>NRC</th>
+                    <th>Nombre</th>
+                    <th>Programa</th>
+                    <th style="width: 180px;">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr *ngFor="let materiaItem of materias">
+
+                    <td>
+                        {{ materiaItem.id }}
+                    </td>
+
+                    <td>
+                        {{ materiaItem.nrc }}
+                    </td>
+
+                    <td>
+                        {{ materiaItem.nombre }}
+                    </td>
+
+                    <td>
+                        {{ obtenerNombrePrograma(materiaItem.programa) }}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-warning btn-sm me-2"
+                            (click)="cargarMateria(materiaItem)">
+
+                            Editar
+
+                        </button>
+
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="eliminarMateria(materiaItem.id)">
+
+                            Eliminar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                <tr *ngIf="materias.length === 0">
+
+                    <td colspan="5" class="text-center">
+                        No hay materias registradas
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
